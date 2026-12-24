@@ -31,13 +31,13 @@ are provided separately in the [Code and data for Figs1–4 repository](https://
 ├── README.md
 ├── Data/
 │   ├── Information on 1957 natural cold-catchments in the Northern Hemisphere.csv  # required metadata
-│   ├── Canada_ERA5MET_Q/  # 10 example files
+│   ├── Canada_ERA5MET_Q/  # 1 example files
 │   │   └── <catchment_id>.csv  # repeated for each of the 10 catchments
-│   ├── GRDC_ERA5MET_Q/  # 10 example files
+│   ├── GRDC_ERA5MET_Q/  # 1 example files
 │   │   └── <catchment_id>.csv
-│   ├── UNHRUS_ERA5MET_Q/  # 10 example files
+│   ├── UNHRUS_ERA5MET_Q/  # 1 example files
 │   │   └── <catchment_id>.csv
-│   └── USGS_ERA5MET_Q/  # 10 example files
+│   └── USGS_ERA5MET_Q/  # 1 example files
 │       └── <catchment_id>.csv
 ├── 01_RoS_Flood_Identification/
 │   ├── Code/
