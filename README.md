@@ -67,7 +67,7 @@ CSV headers and leading zeros in catchment IDs should be preserved.
 
 ## Example data and required metadata
 
-The `Data/` directory contains **40 example daily time-series CSVs**:
+The `Data/` directory contains **4 example daily time-series CSVs**:
 ten catchments in each of the four source directories. These files are
 provided to illustrate the expected data format and to demonstrate the
 analysis workflow. They are a subset of the original 1,957 catchments,
