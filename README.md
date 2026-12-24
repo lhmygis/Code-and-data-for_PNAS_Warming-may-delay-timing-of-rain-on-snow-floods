@@ -94,7 +94,7 @@ millimetres or temperature from kelvin to Celsius before running them.
 If it is not already present, supply a CSV with the actual corresponding
 catchment identifiers and areas (minimum headers: `Catchment_ID` and
 `Area (km2)`), under that filename or using module 01's `--area-file`
-argument. The full metadata table or a subset covering the 40 examples
+argument. The full metadata table or a subset covering the 4 examples
 can be used. Do not use fabricated areas. For spatial outputs, include
 coordinates if available (e.g. `Lat`, `lon`, and optionally `Source`);
 module 03 can read this table for coordinates, but coordinates are not
@@ -115,7 +115,7 @@ the repository. The commands below assume that the working directory is
 the repository root. The examples use `python`; on systems where Python 3
 is invoked as `python3`, substitute that command.
 
-## Quick start: run with the 40 example catchments
+## Quick start: run with the 4 example catchments
 
 After confirming the required metadata file is available, execute the
 following commands in order from the repository root:
@@ -124,7 +124,7 @@ following commands in order from the repository root:
 python 01_RoS_Flood_Identification/Code/identify_ros_floods.py
 python 02_RoS_Timing_Trends/Code/calculate_uniform_7day_ros_timing_trends.py
 python 03_Warming_Sensitivity/Code/calculate_ros_warming_sensitivity.py
-python 04_Hydroclimatic_Factors/Code/calculate_hydroclimatic_factors.py --max-basins 40
+python 04_Hydroclimatic_Factors/Code/calculate_hydroclimatic_factors.py --max-basins 4
 python 05_Hydroclimatic_Correlations/Code/calculate_hydroclimatic_correlations.py
 ```
 
@@ -133,9 +133,9 @@ python 05_Hydroclimatic_Correlations/Code/calculate_hydroclimatic_correlations.p
 - Module 01 reports that the number of input catchments differs from the
   full-study count. This is expected for the example dataset.
 - Module 04 requires exactly 1,957 input files by default. The
-  `--max-basins 40` option enables processing the example subset without
+  `--max-basins 4` option enables processing the example subset without
   changing any scientific calculation settings. It selects up to the
-  specified number of input catchments; keep only the intended 40 files
+  specified number of input catchments; keep only the intended 4 files
   in the four source folders for this example.
 - Do not use `--strict-1215` or `--strict-original-groups` in module 05
   with the example data. These options enforce the original study
@@ -162,7 +162,7 @@ set of input catchments.
 The complete study used 1,957 catchments and water years 1980–2020.
 The full daily-data collection is not included in this example release.
 Users who have access to the original full dataset can replace the
-40 example files with the corresponding 1,957 files, provide matching
+4 example files with the corresponding 1,957 files, provide matching
 metadata and run:
 
 ```bash
@@ -184,7 +184,7 @@ for the example and full-study runs to avoid mixing or overwriting results.
 
 ### Input data
 
-The original full-study run uses 1,957 catchment files across the four source directories. The script also accepts the 40 example files and reports the difference from the original count. Each file is named using the source catchment identifier, e.g. `01234567.csv`. Preserve the original directory and file names, including leading zeros. The combination of the source folder and the file identifier identifies a catchment. The input does not require observations on every calendar day; missing dates are inserted as missing values.
+The original full-study run uses 1,957 catchment files across the four source directories. The script also accepts the 4 example files and reports the difference from the original count. Each file is named using the source catchment identifier, e.g. `01234567.csv`. Preserve the original directory and file names, including leading zeros. The combination of the source folder and the file identifier identifies a catchment. The input does not require observations on every calendar day; missing dates are inserted as missing values.
 
 Each daily CSV must contain these exact columns:
 
@@ -497,7 +497,7 @@ The manuscript's reported mean sensitivities for annual, accumulation and melt t
 This module calculates the five hydroclimatic factors used in the main-text
 Figure 3 analysis and the fixed-window rainfall timing and temperature inputs
 used in supplementary analyses. The original full run processes all 1,957 catchments for water
-years 1980–2020; the example run processes up to 40. It does not identify floods, estimate correlations or compute
+years 1980–2020; the example run processes up to 4. It does not identify floods, estimate correlations or compute
 trends. Subsequent modules match its output to the uniform seven-day
 annual-maximum flood data and the eligible catchment trend table.
 
@@ -562,10 +562,10 @@ changing these definitions.
 From the repository root, with the example data:
 
 ```bash
-python 04_Hydroclimatic_Factors/Code/calculate_hydroclimatic_factors.py --max-basins 40
+python 04_Hydroclimatic_Factors/Code/calculate_hydroclimatic_factors.py --max-basins 4
 ```
 
-For the original full dataset, omit `--max-basins 40`.
+For the original full dataset, omit `--max-basins 4`.
 
 Optional explicit paths and the original settings:
 
@@ -581,7 +581,7 @@ python 04_Hydroclimatic_Factors/Code/calculate_hydroclimatic_factors.py --root D
 | `--min-swe-coverage` | 0.90 | Minimum annual SWE coverage and fixed-window temperature coverage |
 | `--min-rain-coverage` | 0.90 | Minimum rainfall coverage within each window |
 | `--self-test` | Off | Run built-in synthetic checks and exit |
-| `--max-basins` | 0 (all) | Subset/development limit; use 40 for the examples and omit for the full study |
+| `--max-basins` | 0 (all) | Subset/development limit; use 4 for the examples and omit for the full study |
 
 ### Outputs
 
@@ -601,8 +601,8 @@ python 04_Hydroclimatic_Factors/Code/calculate_hydroclimatic_factors.py --root D
 | `04_File_Errors.csv` | Catchment-level processing errors, if any; a successful run produces only the header |
 
 The full run requires exactly 1,957 distinct catchment CSVs. A successful
-40-catchment example run produces 1,640 catchment-water-year rows in file 01
-and 40 catchment rows in file 02. The script stops without writing new
+4-catchment example run produces 1,640 catchment-water-year rows in file 01
+and 4 catchment rows in file 02. The script stops without writing new
 analysis tables if any catchment fails processing. The source CSV
 provenance is recorded relative to the daily data root.
 
